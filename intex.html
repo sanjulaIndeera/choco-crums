@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Choco Crums</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav>
+        <div class="logo">CHOCO CRUMS</div>
+        
+        <button class="hamburger" aria-label="Toggle navigation menu" onclick="toggleMobileMenu()">
+            ☰
+        </button>
+
+        <ul class="nav-links" id="nav-links-menu">
+            <li><a onclick="showHome()">Home</a></li>
+            <li><a onclick="showMenu()">Full Menu</a></li>
+            <li>
+                <div class="cart-icon" onclick="toggleCart()">
+                    🛒 <span id="cart-count">0</span>
+                </div>
+            </li>
+        </ul>
+    </nav>
+
+    <div id="cart-drawer">
+        <div class="cart-header">
+            <h3>Your Bag</h3>
+            <button onclick="toggleCart()" style="border:none; background:none; cursor:pointer; font-size:1.2rem;">✕</button>
+        </div>
+        <div class="cart-items" id="cart-items-list">
+            </div>
+        <div class="cart-total">
+            <p>Total: <span id="cart-total-price">$0.00</span></p>
+            <button class="btn" style="width: 100%; margin-top: 1rem;" onclick="checkout()"><a href="checkout.html">Checkout</a></button>
+        </div>
+    </div>
+
+    <div id="home-content">
+        <header class="hero">
+            <div class="hero-content">
+                <h1>Taste the Love</h1>
+                <p>"Baked by Her. Delivered by Him."</p>
+                <a href="#" onclick="showMenu()" class="btn">Order Now</a>
+            </div>
+        </header>
+
+        <section class="popular-products">
+    <h2 class="section-title">Best Sellers</h2>
+    <div class="slider-container">
+        <div class="slider-track" id="auto-scroll-track">
+            
+            <div class="card" data-item-id="1">
+                <img src="https://images.unsplash.com/photo-1571115177098-24ec42ed2bb4?auto=format&fit=crop&q=80&w=400" alt="Choco Slice">
+                <h3>Choco Slice</h3><p>$5.50</p>
+                <button class="btn btn-sm" onclick="addToCart('Choco Slice', 5.50)">Add to Cart</button>
+            </div>
+            <div class="card" data-item-id="2">
+                <img src="https://images.unsplash.com/photo-1481391319762-47dff72954d9?auto=format&fit=crop&q=80&w=400" alt="Crumble Cookie">
+                <h3>Crumble Cookie</h3><p>$3.00</p>
+                <button class="btn btn-sm" onclick="addToCart('Crumble Cookie', 3.00)">Add to Cart</button>
+            </div>
+            <div class="card" data-item-id="3">
+                <img src="https://images.unsplash.com/photo-1555507036-ab1f4038808a?auto=format&fit=crop&q=80&w=400" alt="Sourdough">
+                <h3>Sourdough</h3><p>$7.00</p>
+                <button class="btn btn-sm" onclick="addToCart('Sourdough', 7.00)">Add to Cart</button>
+            </div>
+            
+            <div class="card" data-item-id="1">
+                <img src="https://images.unsplash.com/photo-1571115177098-24ec42ed2bb4?auto=format&fit=crop&q=80&w=400" alt="Choco Slice">
+                <h3>Choco Slice</h3><p>$5.50</p>
+                <button class="btn btn-sm" onclick="addToCart('Choco Slice', 5.50)">Add to Cart</button>
+            </div>
+            <div class="card" data-item-id="2">
+                <img src="https://images.unsplash.com/photo-1481391319762-47dff72954d9?auto=format&fit=crop&q=80&w=400" alt="Crumble Cookie">
+                <h3>Crumble Cookie</h3><p>$3.00</p>
+                <button class="btn btn-sm" onclick="addToCart('Crumble Cookie', 3.00)">Add to Cart</button>
+            </div>
+            <div class="card" data-item-id="3">
+                <img src="https://images.unsplash.com/photo-1555507036-ab1f4038808a?auto=format&fit=crop&q=80&w=400" alt="Sourdough">
+                <h3>Sourdough</h3><p>$7.00</p>
+                <button class="btn btn-sm" onclick="addToCart('Sourdough', 7.00)">Add to Cart</button>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+        <section class="about" id="about">
+            <img src="https://images.unsplash.com/photo-1556910103-1c02745aae4d?auto=format&fit=crop&q=80&w=500" alt="Baking" class="about-img">
+            <div class="about-text">
+                <h2 class="section-title" style="text-align: left;">Our Story</h2>
+                <p>At Choco Crums, we believe the best treats come from the heart. What started as a small kitchen passion project has grown into a community staple. She crafts the recipes and bakes with precision; He ensures every crumb arrives at your door fresh and smiling.</p>
+                <br>
+                <p>Every ingredient is ethically sourced, and every cake is baked to order.</p>
+            </div>
+        </section>
+
+        <section class="contact" id="contact">
+            <h2 class="section-title">Get In Touch</h2>
+            <form class="contact-form">
+                <input type="text" placeholder="Your Name" required>
+                <input type="email" placeholder="Your Email" required>
+                <textarea rows="5" placeholder="Your Message..."></textarea>
+                <button type="submit" class="btn" style="border:none; cursor:pointer;">Send Message</button>
+            </form>
+        </section>
+    </div>
+
+    <div id="full-menu-page">
+        <h2 class="section-title">Our Full Menu</h2>
+        <div class="menu-grid">
+            <div class="menu-item">
+                <h3>Choco Fudge Cake</h3>
+                <p>$25.00 (Full)</p>
+                <button class="btn btn-sm" onclick="addToCart('Brownie Tray', 12.00)">Add to Cart</button>
+            </div>
+            <div class="menu-item">
+                <h3>Choco Fudge Cake</h3>
+                <p>$25.00 (Full)</p>
+                <button class="btn btn-sm" onclick="addToCart('Brownie Tray', 12.00)">Add to Cart</button>
+            </div>
+            <div class="menu-item">
+                <h3>Choco Fudge Cake</h3>
+                <p>$25.00 (Full)</p>
+                <button class="btn btn-sm" onclick="addToCart('Brownie Tray', 12.00)">Add to Cart</button>
+            </div>
+            <div class="menu-item">
+                <h3>Choco Fudge Cake</h3>
+                <p>$25.00 (Full)</p>
+                <button class="btn btn-sm" onclick="addToCart('Brownie Tray', 12.00)">Add to Cart</button>
+            </div>
+            <div class="menu-item">
+                <h3>Choco Fudge Cake</h3>
+                <p>$25.00 (Full)</p>
+                <button class="btn btn-sm" onclick="addToCart('Brownie Tray', 12.00)">Add to Cart</button>
+            </div>
+            <div class="menu-item">
+                <h3>Choco Fudge Cake</h3>
+                <p>$25.00 (Full)</p>
+                <button class="btn btn-sm" onclick="addToCart('Brownie Tray', 12.00)">Add to Cart</button>
+            </div>
+            <div class="menu-item">
+                <h3>Choco Fudge Cake</h3>
+                <p>$25.00 (Full)</p>
+                <button class="btn btn-sm" onclick="addToCart('Brownie Tray', 12.00)">Add to Cart</button>
+            </div>
+        </div>
+        <center style="margin-top: 3rem;">
+            <a href="#" onclick="showHome()" class="btn">Back to Home</a>
+        </center>
+    </div>
+
+    <div id="checkout-page" style="display:none;">
+        <h2 class="section-title">Finalize Your Order</h2>
+        <div class="checkout-container">
+            <div class="checkout-form-section">
+                <h3>1. Delivery Details</h3>
+                <form id="delivery-form" class="form-group">
+                    <label for="name">Full Name</label>
+                    <input type="text" id="name" required>
+
+                    <label for="email">Email</label>
+                    <input type="email" id="email" required>
+
+                    <label for="phone">Phone Number</label>
+                    <input type="tel" id="phone" required>
+                    
+                    <label for="address">Delivery Address</label>
+                    <textarea id="address" rows="3" required></textarea>
+                </form>
+
+                <h3>2. Payment Method</h3>
+                <div class="payment-options">
+                    <label class="payment-card">
+                        <input type="radio" name="payment" value="card" checked>
+                        Credit/Debit Card
+                    </label>
+                    <label class="payment-card">
+                        <input type="radio" name="payment" value="paypal">
+                        PayPal
+                    </label>
+                    <label class="payment-card">
+                        <input type="radio" name="payment" value="cash">
+                        Cash on Delivery (COD)
+                    </label>
+                </div>
+
+                <div id="card-details" class="form-group">
+                    <label for="card-num">Card Number</label>
+                    <input type="text" id="card-num" placeholder="XXXX XXXX XXXX XXXX">
+                    
+                    <div style="display: flex; gap: 10px;">
+                        <div style="flex: 2;">
+                            <label for="expiry">Expiry (MM/YY)</label>
+                            <input type="text" id="expiry" placeholder="01/26">
+                        </div>
+                        <div style="flex: 1;">
+                            <label for="cvv">CVV</label>
+                            <input type="text" id="cvv" placeholder="123">
+                        </div>
+                    </div>
+                </div>
+
+                <button id="place-order-btn" class="btn" style="width: 100%; margin-top: 2rem;">Place Order</button>
+            </div>
+
+            <div class="checkout-summary-section">
+                <h3>Order Summary</h3>
+                <div id="checkout-summary-list">
+                    </div>
+                <hr>
+                <div class="summary-details">
+                    <p>Subtotal: <span id="summary-subtotal">$0.00</span></p>
+                    <p>Delivery Fee: <span id="summary-delivery">$5.00</span></p>
+                    <p class="final-total">Total: <span id="summary-total">$5.00</span></p>
+                </div>
+                <button onclick="showCart()" class="btn btn-sm" style="background: var(--secondary-brown);">Edit Cart</button>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="footer-content">
+            <div>
+                <h3>CHOCO CRUMS</h3>
+                <p>Baked by Her. Delivered by Him.</p>
+            </div>
+            <div>
+                <h3>Quick Links</h3>
+                <p><a href="#about" style="color:white; text-decoration:none;">Our Story</a></p>
+                <p><a href="#contact" style="color:white; text-decoration:none;">Support</a></p>
+            </div>
+            <div>
+                <h3>Follow Us</h3>
+                <div class="social-links">
+                    <a href="#">Instagram</a>
+                    <a href="#">Facebook</a>
+                </div>
+            </div>
+            <div>
+                <h3>Payments</h3>
+                <p class="payment-icons">Visa • Mastercard • PayPal • Apple Pay</p>
+            </div>
+        </div>
+        <div class="copy">
+            &copy; 2025 Choco Crums Bakery. All rights reserved.
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

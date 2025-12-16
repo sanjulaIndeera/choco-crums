@@ -1,0 +1,672 @@
+        :root {
+            --primary-brown: #4e2e1e;
+            --secondary-brown: #7a4a33;
+            --cream: #f9f3e9;
+            --gold: #c5a059;
+            --text-dark: #2d1b12;
+            --white: #ffffff;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background-color: var(--cream);
+            color: var(--text-dark);
+            scroll-behavior: smooth;
+            animation: fadeIn 0.8s ease-in-out;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* --- Navigation (Base Styles) --- */
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.5rem 5%;
+            /* Use 5% padding for better mobile space */
+            background: var(--white);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            align-items: center;
+        }
+
+        nav ul li {
+            margin-left: 2rem;
+        }
+
+        nav ul li a {
+            text-decoration: none;
+            color: var(--primary-brown);
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        nav ul li a:hover {
+            color: var(--gold);
+            cursor: pointer;
+        }
+
+        /* Hamburger Icon Styling (Hidden on Desktop) */
+        .hamburger {
+            display: none;
+            /* Hide by default */
+            background: none;
+            border: none;
+            font-size: 2rem;
+            color: var(--primary-brown);
+            cursor: pointer;
+        }
+
+        /* --- Media Query for Mobile (Screen width less than 768px) --- */
+        @media (max-width: 768px) {
+
+            /* Show the hamburger icon */
+            .hamburger {
+                display: block;
+            }
+
+            /* Hide and style the menu links for mobile */
+            .nav-links {
+                /* Position menu to cover the full width below the nav */
+                position: absolute;
+                top: 100%;
+                /* Position right below the main nav bar */
+                left: 0;
+                width: 100%;
+                height: 0;
+                /* Initially collapse the menu */
+
+                /* Layout items vertically */
+                flex-direction: column;
+                background: var(--cream);
+                /* Cream background for visibility */
+                box-shadow: 0 4px 5px rgba(0, 0, 0, 0.05);
+                overflow: hidden;
+                /* Hide content when height is 0 */
+                transition: height 0.3s ease-out;
+                /* Smooth slide transition */
+            }
+
+            /* Display the links when the menu is active */
+            .nav-links.active {
+                /* Set a height that allows all content to show */
+                height: 150px;
+                /* Adjust this value based on your content */
+                padding: 1rem 0;
+            }
+
+            /* Style individual list items */
+            .nav-links li {
+                text-align: center;
+                width: 100%;
+                margin: 0.5rem 0;
+                padding: 0.5rem 0;
+            }
+
+            /* Center the cart icon on its own line */
+            .nav-links li .cart-icon {
+                display: inline-block;
+            }
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            color: var(--primary-brown);
+            font-weight: bold;
+        }
+
+        .cart-icon {
+            position: relative;
+            cursor: pointer;
+            font-size: 1.5rem;
+        }
+
+        #cart-count {
+            position: absolute;
+            top: -10px;
+            right: -10px;
+            background: var(--gold);
+            color: white;
+            border-radius: 50%;
+            padding: 2px 7px;
+            font-size: 0.7rem;
+            font-weight: bold;
+        }
+
+        /* --- Cart Drawer --- */
+        #cart-drawer {
+            position: fixed;
+            top: 0;
+            right: -400px;
+            width: 350px;
+            height: 100%;
+            background: var(--white);
+            box-shadow: -5px 0 15px rgba(0, 0, 0, 0.1);
+            z-index: 2000;
+            transition: 0.4s;
+            padding: 2rem;
+            display: flex;
+            flex-direction: column;
+        }
+
+        #cart-drawer.active {
+            right: 0;
+        }
+
+        .cart-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 1rem;
+        }
+
+        .cart-items {
+            flex-grow: 1;
+            overflow-y: auto;
+            margin: 1rem 0;
+        }
+
+        .cart-item {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 1rem;
+            font-size: 0.9rem;
+        }
+
+        .cart-total {
+            font-weight: bold;
+            border-top: 1px solid #eee;
+            padding-top: 1rem;
+        }
+
+        /* --- Hero Section --- */
+        .hero {
+            height: 70vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            background: linear-gradient(rgba(78, 46, 30, 0.4), rgba(78, 46, 30, 0.4)), url('https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&q=80&w=1600') no-repeat center center/cover;
+            color: var(--white);
+        }
+
+        .hero-content h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 4rem;
+        }
+
+        /* --- UI Elements --- */
+        .section-title {
+            text-align: center;
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            margin: 3rem 0;
+            color: var(--primary-brown);
+        }
+
+        .btn {
+            padding: 0.8rem 1.5rem;
+            background: var(--gold);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        .btn:hover {
+            background: var(--primary-brown);
+        }
+
+        .btn-sm {
+            padding: 0.5rem 1rem;
+            font-size: 0.8rem;
+            margin-top: 10px;
+        }
+
+        /* --- Grid & Scroll --- */
+        .scroll-container {
+            display: flex;
+            overflow-x: auto;
+            gap: 2rem;
+            padding: 1rem 10%;
+            scrollbar-width: none;
+        }
+
+        .card {
+            min-width: 280px;
+            background: var(--white);
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.05);
+            text-align: center;
+            padding-bottom: 1.5rem;
+        }
+
+        .card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 2rem;
+            padding: 0 10%;
+        }
+
+        .menu-item {
+            background: var(--white);
+            padding: 1.5rem;
+            border-radius: 10px;
+            text-align: center;
+            border-bottom: 4px solid var(--gold);
+        }
+
+        /* --- Footer --- */
+        footer {
+            background: var(--primary-brown);
+            color: var(--white);
+            padding: 4rem 10% 2rem;
+            margin-top: 4rem;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+
+        nav ul li {
+            margin-left: 2rem;
+        }
+
+        nav ul li a {
+            text-decoration: none;
+            color: var(--primary-brown);
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        nav ul li a:hover {
+            color: var(--gold);
+        }
+
+        /* --- Hero Section --- */
+        .hero {
+            height: 80vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            background: linear-gradient(rgba(78, 46, 30, 0.4), rgba(78, 46, 30, 0.4)), url('https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&q=80&w=1600') no-repeat center center/cover;
+            color: var(--white);
+            padding: 0 20px;
+        }
+
+        .hero-content h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 4rem;
+            margin-bottom: 1rem;
+        }
+
+        .hero-content p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            font-style: italic;
+        }
+
+        .btn {
+            padding: 1rem 2.5rem;
+            background-color: var(--gold);
+            color: var(--white);
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        .btn:hover {
+            background-color: var(--primary-brown);
+        }
+
+        /* --- Base Styling for Transition --- */
+        .card,
+        .menu-item {
+            /* Ensures all visual changes (shadow, transform) are smooth */
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            cursor: pointer;
+            /* Indicates it's interactive */
+            position: relative;
+            overflow: hidden;
+            /* Keeps the transform neat */
+        }
+
+        /* --- Hover Effect 1: Subtle Lift and Shadow (Recommended for Choco Crums) --- */
+        .card:hover,
+        .menu-item:hover {
+            /* Lifts the card slightly on the Z-axis */
+            transform: translateY(-5px);
+
+            /* Adds a deeper, warmer shadow that matches the brand brown */
+            box-shadow: 0 15px 30px rgba(78, 46, 30, 0.2);
+        }
+
+        /* --- Hover Effect 2: Gold Border Highlight (Alternative) --- */
+        .card::after,
+        .menu-item::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 0;
+            /* Starts hidden */
+            background: var(--gold);
+            transition: height 0.3s ease-out;
+            z-index: 1;
+            /* Ensures it's above the card */
+        }
+
+        .card:hover::after,
+        .menu-item:hover::after {
+            /* When hovered, the gold bar slides up from the bottom */
+            height: 4px;
+        }
+
+        /* --- Bonus Effect: Button Action (Applies to the 'Add to Cart' button) --- */
+        .btn:hover {
+            /* Subtle press down effect for buttons */
+            transform: translateY(1px);
+            filter: brightness(1.1);
+        }
+
+        .card {
+            min-width: 300px;
+            background: var(--white);
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.05);
+        }
+
+        .card img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+        }
+
+        .card-info {
+            padding: 1.5rem;
+            text-align: center;
+        }
+
+        /* --- About Section --- */
+        .about {
+            padding: 5rem 10%;
+            display: flex;
+            align-items: center;
+            gap: 4rem;
+            background: var(--white);
+        }
+
+        .about-img {
+            flex: 1;
+            border-radius: 20px;
+            box-shadow: 20px 20px 0 var(--gold);
+        }
+
+        .about-text {
+            flex: 1;
+        }
+
+        /* --- Full Menu Page (Shown via JS Toggle) --- */
+        #full-menu-page {
+            display: none;
+            padding: 5rem 10%;
+        }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .menu-item {
+            background: var(--white);
+            padding: 1rem;
+            border-radius: 10px;
+            text-align: center;
+            border-bottom: 4px solid var(--gold);
+        }
+
+        /* --- Contact Section --- */
+        .contact {
+            padding: 5rem 10%;
+            text-align: center;
+        }
+
+        .contact-form {
+            max-width: 600px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .contact-form input,
+        .contact-form textarea {
+            padding: 1rem;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+        }
+
+        /* --- Footer --- */
+        footer {
+            background: var(--primary-brown);
+            color: var(--white);
+            padding: 4rem 10% 2rem;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-content h3 {
+            margin-bottom: 1.2rem;
+            color: var(--gold);
+        }
+
+        .social-links a {
+            color: var(--white);
+            margin-right: 15px;
+            text-decoration: none;
+            font-size: 1.2rem;
+        }
+
+        .payment-icons {
+            margin-top: 10px;
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+
+        .copy {
+            text-align: center;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding-top: 2rem;
+            font-size: 0.8rem;
+        }
+
+        /* --- Checkout Styling --- */
+        #checkout-page {
+            padding: 5rem 10%;
+        }
+
+        .checkout-container {
+            display: flex;
+            gap: 3rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .checkout-form-section {
+            flex: 2;
+        }
+
+        .checkout-summary-section {
+            flex: 1;
+            background: var(--white);
+            padding: 2rem;
+            border-radius: 10px;
+            height: fit-content;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+
+        .checkout-form-section h3,
+        .checkout-summary-section h3 {
+            color: var(--primary-brown);
+            margin-top: 2rem;
+            margin-bottom: 1rem;
+        }
+
+        /* Form Grouping */
+        .form-group label {
+            display: block;
+            margin-top: 15px;
+            margin-bottom: 5px;
+            font-weight: 600;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 1rem;
+        }
+
+        /* Payment Options */
+        .payment-options {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .payment-card {
+            background: var(--cream);
+            padding: 10px 15px;
+            border-radius: 5px;
+            border: 1px solid #ddd;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .payment-card:has(input:checked) {
+            border-color: var(--gold);
+            box-shadow: 0 0 5px rgba(197, 160, 89, 0.5);
+        }
+
+        /* Order Summary */
+        #checkout-summary-list div {
+            display: flex;
+            justify-content: space-between;
+            padding: 5px 0;
+            font-size: 0.95rem;
+        }
+
+        .summary-details {
+            padding-top: 10px;
+        }
+
+        .summary-details p {
+            display: flex;
+            justify-content: space-between;
+            padding: 5px 0;
+        }
+
+        .final-total {
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: var(--primary-brown);
+        }
+
+        /* Mobile Responsiveness for Checkout */
+        @media (max-width: 768px) {
+            .checkout-container {
+                flex-direction: column;
+            }
+
+            .checkout-summary-section {
+                order: -1;
+                /* Place summary above form on mobile */
+            }
+        }
+
+
+        /* --- Auto-Scroll Specific CSS --- */
+        .slider-container {
+            /* Replace the old .scroll-container padding with a defined width */
+            width: 100%;
+            padding: 1rem 10%;
+            overflow: hidden;
+            /* Hides the scrollbar */
+        }
+
+        .slider-track {
+            display: flex;
+            gap: 2rem;
+            width: fit-content;
+            /* Allows the track to hold all cards horizontally */
+            will-change: transform;
+            /* Performance optimization */
+            /* Add the initial transition property */
+            transition: transform 0.05s linear;
+        }
+
+        .card {
+            min-width: 300px;
+            /* Define card width */
+            flex-shrink: 0;
+            /* Prevents cards from shrinking */
+            /* Add padding/styling if necessary */
+        }
+
+        /* Remove the old side scroll CSS if it's still present */
+        .scroll-container::-webkit-scrollbar {
+            display: none;
+        }
