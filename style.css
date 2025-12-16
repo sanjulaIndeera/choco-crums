@@ -132,7 +132,8 @@
             }
         }
 
-        .logo {
+        .logo a {
+            text-decoration: none;
             font-family: 'Playfair Display', serif;
             font-size: 1.8rem;
             color: var(--primary-brown);
@@ -453,7 +454,6 @@
 
         /* --- Full Menu Page (Shown via JS Toggle) --- */
         #full-menu-page {
-            display: none;
             padding: 5rem 10%;
         }
 

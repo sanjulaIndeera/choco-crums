@@ -107,49 +107,52 @@ function updateCartUI() {
 }
 
 
-// --- CHECKOUT LOGIC ---
-
-function updateCheckoutSummary() {
-    const list = document.getElementById('checkout-summary-list');
-    let subtotal = 0;
-
-    list.innerHTML = '';
-
-    cart.forEach(item => {
-        subtotal += item.price;
-        list.innerHTML += `
-                    <div>
-                        <span>${item.name}</span>
-                        <span>$${item.price.toFixed(2)}</span>
-                    </div>
-                `;
-    });
-
-    const finalTotal = subtotal + DELIVERY_FEE;
-
-    document.getElementById('summary-subtotal').innerText = `$${subtotal.toFixed(2)}`;
-    document.getElementById('summary-delivery').innerText = `$${DELIVERY_FEE.toFixed(2)}`;
-    document.getElementById('summary-total').innerText = `$${finalTotal.toFixed(2)}`;
+// Function to generate a unique ID, simulating a server process
+function generateOrderId() {
+    return 'CC' + Math.floor(Math.random() * 9000 + 1000);
 }
 
 function placeOrder() {
+    // Retrieve all fields from the form
     const name = document.getElementById('name').value;
-    const address = document.getElementById('address').value;
+    const email = document.getElementById('email').value; // Assuming you have an email field
+    const phone = document.getElementById('phone').value; // <-- NEW FIELD
+    const address = document.getElementById('address').value; // <-- NEW FIELD
 
-    if (!name || !address) {
-        return alert("Please fill in your Name and Delivery Address.");
+    if (!name || !address || !phone || cart.length === 0) {
+        return alert("Please fill in all details and ensure your cart is not empty.");
     }
 
-    // Get selected payment method
-    const paymentMethod = document.querySelector('input[name="payment"]:checked').value;
+    // 1. Gather Order Data
+    const newOrder = {
+        id: generateOrderId(),
+        customer: name,
+        customerEmail: email, // Save Email
+        customerPhone: phone, // <-- SAVING PHONE
+        deliveryAddress: address, // <-- SAVING ADDRESS
+        total: (cart.reduce((sum, item) => sum + item.price, 0) + DELIVERY_FEE),
+        date: new Date().toISOString().slice(0, 10),
+        status: 'New',
+        details: cart.map(item => item.name).join(', ')
+    };
 
-    alert(`Order Confirmed!\n\nDelivery to ${name} at ${address}\nPayment via: ${paymentMethod}.\n\n'He' is on his way with your delicious Choco Crums!`);
+    // 2. Retrieve existing orders from local storage or initialize an empty array
+    let allOrders = JSON.parse(localStorage.getItem('chocoCrumsOrders')) || [];
 
-    // Clear cart and redirect to home after simulated order
+    // 3. Add the new order
+    allOrders.push(newOrder);
+
+    // 4. Save the updated list back to local storage
+    localStorage.setItem('chocoCrumsOrders', JSON.stringify(allOrders));
+
+    // 5. Success Message and Cleanup
+    alert(`Order ${newOrder.id} Confirmed! 'He' has been notified and is preparing for delivery.`);
+
     cart = [];
     updateCartUI();
     showHome();
 }
+
 
 // Event Listener for the Place Order button
 document.getElementById('place-order-btn').addEventListener('click', placeOrder);

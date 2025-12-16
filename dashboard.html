@@ -1,0 +1,690 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Choco Crums | Admin Dashboard</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-brown: #4e2e1e;
+            --secondary-brown: #7a4a33;
+            --cream: #f9f3e9;
+            --gold: #c5a059;
+            --text-dark: #2d1b12;
+            --success-green: #28a745;
+            --pending-orange: #ffc107;
+            --shipped-blue: #007bff;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background-color: var(--cream);
+            color: var(--text-dark);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        /* --- Login Page Styling --- */
+        #login-page {
+            width: 100%;
+            max-width: 400px;
+            padding: 40px;
+            background: var(--white);
+            border-radius: 10px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+        #login-page h2 {
+            text-align: center;
+            color: var(--primary-brown);
+            margin-bottom: 25px;
+        }
+        .login-form input {
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 15px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 1rem;
+        }
+        .login-form button {
+            width: 100%;
+            padding: 12px;
+            background: var(--gold);
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        .login-form button:hover {
+            background: var(--primary-brown);
+        }
+        #login-error {
+            color: red;
+            text-align: center;
+            margin-top: 10px;
+            display: none;
+        }
+
+        /* --- Dashboard Styling --- */
+        #dashboard-page {
+            display: none;
+            width: 100%;
+            min-height: 100vh;
+            background-color: #f7f7f7;
+            padding: 0;
+        }
+        
+        /* Sidebar */
+        .sidebar {
+            width: 250px;
+            background: var(--primary-brown);
+            color: var(--white);
+            padding: 20px;
+            position: fixed;
+            height: 100%;
+            box-shadow: 2px 0 5px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+        }
+        .sidebar h2 {
+            font-size: 1.5rem;
+            margin-bottom: 30px;
+            color: var(--gold);
+        }
+        .sidebar button {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 10px;
+            background: var(--secondary-brown);
+            color: var(--white);
+            border: none;
+            border-radius: 5px;
+            text-align: left;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        .sidebar button:hover {
+            background: var(--gold);
+            color: var(--primary-brown);
+        }
+
+        /* Main Content */
+        .main-content {
+            margin-left: 250px;
+            padding: 40px;
+            width: calc(100% - 250px);
+        }
+        
+        /* Header */
+        .dashboard-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+        .dashboard-header h1 {
+            color: var(--primary-brown);
+        }
+
+        /* Order Table */
+        .table-controls {
+            display: flex;
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+        .table-controls select, .table-controls input {
+            padding: 8px;
+            border-radius: 5px;
+            border: 1px solid #ddd;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: var(--white);
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+        }
+        th, td {
+            padding: 12px 15px;
+            text-align: left;
+            border-bottom: 1px solid #f0f0f0;
+        }
+        th {
+            background: var(--primary-brown);
+            color: white;
+            font-weight: 600;
+        }
+        tr:hover {
+            background-color: var(--cream);
+        }
+        
+        /* Status Badges */
+        .status-badge {
+            padding: 5px 10px;
+            border-radius: 15px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--text-dark);
+            text-align: center;
+        }
+        .status-badge.New { background-color: var(--pending-orange); }
+        .status-badge.Processing { background-color: var(--shipped-blue); color: white; }
+        .status-badge.Delivered { background-color: var(--success-green); color: white; }
+
+        /* --- Mobile Responsiveness --- */
+        @media (max-width: 768px) {
+            .sidebar {
+                transform: translateX(-100%);
+                z-index: 100;
+            }
+            .sidebar.active {
+                transform: translateX(0);
+            }
+            .main-content {
+                margin-left: 0;
+                width: 100%;
+                padding: 20px;
+            }
+            .table-controls {
+                flex-direction: column;
+            }
+            .order-table thead {
+                display: none; /* Hide table headers on mobile */
+            }
+            .order-table, .order-table tbody, .order-table tr, .order-table td {
+                display: block;
+                width: 100%;
+            }
+            .order-table tr {
+                margin-bottom: 15px;
+                border: 1px solid #ddd;
+                border-radius: 5px;
+            }
+            .order-table td {
+                text-align: right;
+                padding-left: 50%; /* Space for the label */
+                position: relative;
+            }
+            .order-table td::before {
+                content: attr(data-label);
+                position: absolute;
+                left: 0;
+                width: 50%;
+                padding-left: 15px;
+                font-weight: 600;
+                text-align: left;
+                color: var(--primary-brown);
+            }
+            /* Add an off-canvas menu icon for mobile */
+            .menu-toggle {
+                display: block;
+                font-size: 1.5rem;
+                cursor: pointer;
+                color: var(--primary-brown);
+                margin-bottom: 15px;
+            }
+            .menu-toggle {
+                display: block;
+            }
+        }
+        .menu-toggle { display: none; } /* Hide on desktop */
+        /* --- Modal Styling --- */
+.modal-backdrop {
+    display: none; /* Hidden by default */
+    position: fixed;
+    z-index: 10000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    overflow: auto;
+    background-color: rgba(0, 0, 0, 0.5); /* Semi-transparent background */
+}
+
+.modal-content {
+    background-color: white;
+    margin: 10% auto; /* Center the modal vertically and horizontally */
+    padding: 20px;
+    border-radius: 8px;
+    width: 90%;
+    max-width: 500px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    animation: fadeIn 0.3s;
+}
+
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #eee;
+    padding-bottom: 10px;
+    margin-bottom: 15px;
+}
+
+.close-btn {
+    font-size: 24px;
+    font-weight: bold;
+    color: #aaa;
+    border: none;
+    background: none;
+    cursor: pointer;
+}
+
+.close-btn:hover {
+    color: var(--primary-brown);
+}
+
+.modal-body h4 {
+    color: var(--secondary-brown);
+    margin-top: 10px;
+}
+
+.modal-body p {
+    margin-bottom: 5px;
+}
+
+.modal-body hr {
+    border: 0;
+    border-top: 1px solid var(--cream);
+    margin: 15px 0;
+}
+
+.items-list {
+    list-style-type: none;
+    padding-left: 0;
+}
+
+.items-list li {
+    padding: 3px 0;
+    border-bottom: 1px dotted #f0f0f0;
+}
+
+.modal-footer {
+    text-align: right;
+    padding-top: 15px;
+}
+
+.update-status-btn {
+    padding: 8px 15px;
+    background-color: var(--success-green);
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+/* Modal Animation */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Ensure status badge styles are present (already in your code, but here for context) */
+.status-badge {
+    padding: 5px 10px;
+    border-radius: 15px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--text-dark);
+    text-align: center;
+}
+    </style>
+</head>
+<body>
+
+    <div id="login-page">
+        <h2>Choco Crums Admin</h2>
+        <form class="login-form" onsubmit="handleLogin(event)">
+            <input type="text" id="username" placeholder="Username (admin)" required>
+            <input type="password" id="password" placeholder="Password (password)" required>
+            <button type="submit">Log In</button>
+            <p id="login-error">Invalid credentials. Try admin/password.</p>
+        </form>
+    </div>
+
+    <div id="dashboard-page">
+        <div class="sidebar" id="sidebar">
+            <h2>Dashboard</h2>
+            <button onclick="changeView('orders')">📦 Orders</button>
+            <button onclick="changeView('products')">🍪 Products</button>
+            <button onclick="changeView('reports')">📈 Reports</button>
+            <button onclick="handleLogout()">🚪 Log Out</button>
+        </div>
+
+        <div class="main-content">
+            <div class="menu-toggle" onclick="toggleSidebar()">☰</div>
+            <div class="dashboard-header">
+                <h1 id="view-title">Orders Management</h1>
+                <button class="btn" style="background:var(--secondary-brown); color: white;" onclick="handleLogout()">Logout</button>
+            </div>
+
+            <div id="orders-view">
+                <div class="table-controls">
+                    <select id="status-filter" onchange="filterOrders()">
+                        <option value="All">Filter by Status (All)</option>
+                        <option value="New">New</option>
+                        <option value="Processing">Processing</option>
+                        <option value="Delivered">Delivered</option>
+                    </select>
+                    <input type="text" id="search-input" onkeyup="filterOrders()" placeholder="Search by ID or Customer...">
+                </div>
+
+                <table class="order-table">
+                    <thead>
+                        <tr>
+                            <th>Order ID</th>
+                            <th>Customer</th>
+                            <th>Total</th>
+                            <th>Date</th>
+                            <th>Status</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="orders-table-body">
+                        </tbody>
+                </table>
+            </div>
+
+            <div id="products-view" style="display: none;">
+                <p>Manage Baked Goods: Add new items, update prices, and view stock levels here.</p>
+            </div>
+            <div id="reports-view" style="display: none;">
+                <p>Sales Reports: Generate monthly revenue summaries and best-seller reports here.</p>
+            </div>
+
+        </div>
+    </div>
+    <div id="order-modal" class="modal-backdrop" onclick="closeModal()">
+        <div class="modal-content" onclick="event.stopPropagation()">
+            <div class="modal-header">
+                <h3 id="modal-order-id">Order ID: CCXXXX</h3>
+                <button class="close-btn" onclick="closeModal()">×</button>
+            </div>
+            <div class="modal-body">
+                <h4>Customer & Delivery</h4>
+                <p><strong>Name:</strong> <span id="modal-customer"></span></p>
+                <p><strong>Email:</strong> <span id="modal-email"></span></p>
+                <p><strong>Phone:</strong> <span id="modal-phone"></span></p>
+                <p><strong>Address:</strong> <span id="modal-address"></span></p> <hr>
+                
+                <h4>Order Information</h4>
+                <p><strong>Total:</strong> <span id="modal-total"></span></p>
+                <p><strong>Date:</strong> <span id="modal-date"></span></p>
+                <p><strong>Status:</strong> <span id="modal-status" class="status-badge"></span></p>
+
+                <hr>
+
+                <h4>Items Ordered</h4>
+                <ul id="modal-items-list" class="items-list">
+                    </ul>
+            </div>
+            <div class="modal-footer">
+                <button class="btn update-status-btn" onclick="updateOrderStatus('Delivered')">Mark as Delivered</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // --- HARDCODED DATA AND CONFIGURATION ---
+        const VALID_USERNAME = 'admin';
+        const VALID_PASSWORD = 'password';
+
+        let currentOrders = [];
+
+        // --- LOGIN MECHANISMS ---
+        function handleLogin(event) {
+            event.preventDefault();
+            const usernameInput = document.getElementById('username').value;
+            const passwordInput = document.getElementById('password').value;
+            const errorElement = document.getElementById('login-error');
+
+            if (usernameInput === VALID_USERNAME && passwordInput === VALID_PASSWORD) {
+                errorElement.style.display = 'none';
+                document.getElementById('login-page').style.display = 'none';
+                document.body.style.alignItems = 'flex-start'; // Reset body alignment for dashboard
+                document.getElementById('dashboard-page').style.display = 'flex';
+                renderOrders(currentOrders);
+            } else {
+                errorElement.style.display = 'block';
+            }
+        }
+
+        function handleLogout() {
+            document.getElementById('dashboard-page').style.display = 'none';
+            document.body.style.alignItems = 'center'; // Center login page
+            document.getElementById('login-page').style.display = 'block';
+            document.getElementById('username').value = '';
+            document.getElementById('password').value = '';
+        }
+
+        // --- DASHBOARD MECHANISMS ---
+
+        // View Switcher (Sidebar)
+        function changeView(viewId) {
+            document.getElementById('orders-view').style.display = 'none';
+            document.getElementById('products-view').style.display = 'none';
+            document.getElementById('reports-view').style.display = 'none';
+            
+            document.getElementById(`${viewId}-view`).style.display = 'block';
+            document.getElementById('view-title').innerText = viewId.charAt(0).toUpperCase() + viewId.slice(1) + ' Management';
+            
+            // Close mobile sidebar after selection
+            if (window.innerWidth <= 768) {
+                 toggleSidebar();
+            }
+        }
+
+        // Mobile Sidebar Toggle
+        function toggleSidebar() {
+            document.getElementById('sidebar').classList.toggle('active');
+        }
+
+        // Order Rendering
+        function renderOrders(orders) {
+            const tbody = document.getElementById('orders-table-body');
+            tbody.innerHTML = ''; // Clear previous rows
+
+            orders.forEach(order => {
+                const row = tbody.insertRow();
+                row.innerHTML = `
+                    <td data-label="ID">${order.id}</td>
+                    <td data-label="Customer">${order.customer}</td>
+                    <td data-label="Total">$${order.total.toFixed(2)}</td>
+                    <td data-label="Date">${order.date}</td>
+                    <td data-label="Status">
+                        <span class="status-badge ${order.status}">${order.status}</span>
+                    </td>
+                    <td data-label="Action">
+                        <button style="background: var(--gold); border: none; padding: 5px 10px; border-radius: 4px; color: ${order.status === 'New' ? 'white' : 'var(--primary-brown)'};" 
+                                onclick="viewDetails('${order.id}')">View</button>
+                    </td>
+                `;
+            });
+        }
+        
+        // Order Filtering and Searching
+        function filterOrders() {
+            const statusFilter = document.getElementById('status-filter').value;
+            const searchInput = document.getElementById('search-input').value.toLowerCase();
+            
+            currentOrders = ordersData.filter(order => {
+                const statusMatch = statusFilter === 'All' || order.status === statusFilter;
+                const searchMatch = order.id.toLowerCase().includes(searchInput) || order.customer.toLowerCase().includes(searchInput);
+                return statusMatch && searchMatch;
+            });
+            
+            renderOrders(currentOrders);
+        }
+
+        // Order Details Action
+        // Order Details Action (Modal)
+function viewDetails(orderId) {
+    const order = ordersData.find(o => o.id === orderId);
+    if (!order) return;
+
+    // 1. Populate Modal Header and Body
+    document.getElementById('modal-order-id').innerText = `Order ID: ${order.id}`;
+    
+    document.getElementById('customer').innerText = order.customer;
+    // --- NEW FIELD DISPLAY ---
+    document.getElementById('customerEmail').innerText = order.customerEmail || 'N/A';
+    document.getElementById('customerPhone').innerText = order.customerPhone || 'N/A';
+    document.getElementById('deliveryAddress').innerText = order.deliveryAddress || 'N/A';
+    // -------------------------
+
+    document.getElementById('modal-total').innerText = `$${order.total.toFixed(2)}`;
+    document.getElementById('modal-date').innerText = order.date;
+
+    // 2. Set Status Badge
+    const statusEl = document.getElementById('modal-status');
+    statusEl.innerText = order.status;
+    statusEl.className = `status-badge ${order.status}`; 
+
+    // 3. Populate Items List
+    const itemsList = document.getElementById('modal-items-list');
+    itemsList.innerHTML = '';
+    
+    const itemsArray = order.details.split(', ');
+    itemsArray.forEach(item => {
+        const li = document.createElement('li');
+        li.innerText = item.trim();
+        itemsList.appendChild(li);
+    });
+
+    // 4. Update the 'Mark as Delivered' button action
+    const updateBtn = document.querySelector('.modal-footer .update-status-btn');
+    updateBtn.setAttribute('onclick', `updateOrderStatus('Delivered')`);
+    
+    // 5. Show the Modal
+    document.getElementById('order-modal').style.display = 'block';
+}
+
+        // Initial check to prevent body alignment issues if refreshing dashboard
+        if (document.getElementById('dashboard-page').style.display === 'flex') {
+             document.body.style.alignItems = 'flex-start';
+        }
+        // --- DASHBOARD MECHANISMS: Order Data Loading ---
+
+// 1. Placeholder for orders (will be filled by localStorage)
+currentOrders = [];
+
+// Function to fetch orders from localStorage (Simulating API GET Request)
+function fetchOrders() {
+    const storedOrders = localStorage.getItem('chocoCrumsOrders');
+    if (storedOrders) {
+        ordersData = JSON.parse(storedOrders);
+    } else {
+        // Fallback for first-time use if no data exists
+        ordersData = [];
+    }
+    
+    currentOrders = [...ordersData];
+    renderOrders(currentOrders); // Render the fetched data
+}
+
+// 2. Modify the login success part to call fetchOrders()
+function handleLogin(event) {
+    event.preventDefault();
+    const usernameInput = document.getElementById('username').value;
+    const passwordInput = document.getElementById('password').value;
+    const errorElement = document.getElementById('login-error');
+
+    if (usernameInput === VALID_USERNAME && passwordInput === VALID_PASSWORD) {
+        errorElement.style.display = 'none';
+        document.getElementById('login-page').style.display = 'none';
+        document.body.style.alignItems = 'flex-start';
+        document.getElementById('dashboard-page').style.display = 'flex';
+        
+        // --- CRITICAL CHANGE ---
+        fetchOrders(); // Load data from localStorage upon successful login
+    } else {
+        errorElement.style.display = 'block';
+    }
+}
+
+// Ensure the existing functions (renderOrders, filterOrders) still use the global ordersData/currentOrders arrays.
+// The existing `renderOrders` and `filterOrders` logic is already compatible with the new data source.
+
+// --- New Modal Control Functions ---
+
+function closeModal() {
+    document.getElementById('order-modal').style.display = 'none';
+}
+
+function updateOrderStatus(newStatus) {
+    const orderId = document.getElementById('modal-order-id').innerText.replace('Order ID: ', '');
+    
+    // Find the order in the array
+    const orderIndex = ordersData.findIndex(o => o.id === orderId);
+
+    if (orderIndex !== -1) {
+        // Update the status
+        ordersData[orderIndex].status = newStatus;
+
+        // Save the updated list back to localStorage
+        localStorage.setItem('chocoCrumsOrders', JSON.stringify(ordersData));
+
+        // Close modal, re-render the table, and show success
+        closeModal();
+        filterOrders(); // Re-render the table to show the new status
+        alert(`Order ${orderId} successfully marked as ${newStatus}!`);
+    }
+}
+
+// Order Details Action (Replaces the alert)
+function viewDetails(orderId) {
+    const order = ordersData.find(o => o.id === orderId);
+    if (!order) return;
+
+    // 1. Populate Modal Header and Body
+    document.getElementById('modal-order-id').innerText = `Order ID: ${order.id}`;
+    document.getElementById('modal-customer').innerText = order.customer;
+    document.getElementById('modal-total').innerText = `$${order.total.toFixed(2)}`;
+    document.getElementById('modal-date').innerText = order.date;
+
+    // 2. Set Status Badge
+    const statusEl = document.getElementById('modal-status');
+    statusEl.innerText = order.status;
+    statusEl.className = `status-badge ${order.status}`; // Apply status class for color
+
+    // 3. Populate Items List
+    const itemsList = document.getElementById('modal-items-list');
+    itemsList.innerHTML = '';
+    
+    // The 'details' property in our mock data is a string like 'Choco Slice x 2, Crumble Cookie x 5'
+    // Splitting it to display as a list:
+    const itemsArray = order.details.split(', ');
+    itemsArray.forEach(item => {
+        const li = document.createElement('li');
+        li.innerText = item.trim();
+        itemsList.appendChild(li);
+    });
+
+    // 4. Update the 'Mark as Delivered' button action
+    const updateBtn = document.querySelector('.modal-footer .update-status-btn');
+    updateBtn.setAttribute('onclick', `updateOrderStatus('Delivered')`);
+    
+    // 5. Show the Modal
+    document.getElementById('order-modal').style.display = 'block';
+}
+
+// Make sure to update the handleLogin function to use the fetchOrders() function (from previous step)
+// to ensure the ordersData array is correctly populated from localStorage.
+
+// Note: If you want the modal to be keyboard accessible, you might add logic to close it with the ESC key.
+    </script>
+</body>
+</html>
